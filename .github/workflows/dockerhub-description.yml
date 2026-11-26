@@ -1,0 +1,40 @@
+name: Update Docker Hub Description
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - .github/workflows/dockerhub-description.yml
+jobs:
+  dockerHubDescription:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Docker Hub Description
+      uses: peter-evans/dockerhub-description@v5
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+        repository: processoeletronico/sei6-alpine
+        short-description: ${{ github.event.repository.description }}
+        enable-url-completion: true
+
+    - name: Docker Hub Description Oracle
+      uses: peter-evans/dockerhub-description@v5
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+        repository: processoeletronico/sei6-alpine-oracle
+        short-description: ${{ github.event.repository.description }}
+        enable-url-completion: true
+
+    - name: Docker Hub Description Sqlserver
+      uses: peter-evans/dockerhub-description@v5
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+        repository: processoeletronico/sei6-alpine-sqlserver
+        short-description: ${{ github.event.repository.description }}
+        enable-url-completion: true
