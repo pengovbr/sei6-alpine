@@ -29,6 +29,7 @@ RUN apk add --no-cache \
       apache2-brotli \
       apache2-http2 \
       apache2-proxy \
+      lexbor \
       php85-bcmath \
       php85-bz2 \
       php85-calendar \
@@ -93,34 +94,6 @@ RUN apk add --no-cache \
         libc-dev \
         php85-dev
 
-# Pacotes para o wkhtmltopdf
-RUN apk add --no-cache \
-    libstdc++ \
-    libx11 \
-    libxrender \
-    libxext \
-    libssl3 \
-    ca-certificates \
-    font-carlito \
-    freetype \
-    ttf-dejavu \
-    ttf-droid \
-    ttf-freefont \
-    ttf-liberation \
-    # more fonts
-  && apk add --no-cache --virtual .build-deps \
-    msttcorefonts-installer \
-  # Install microsoft fonts
-  && update-ms-fonts \
-  && fc-cache -f \
-  # Clean up when done
-  && rm -rf /tmp/* \
-  && apk del .build-deps
-
-# wkhtmltopdf #
-COPY --from=surnet/alpine-wkhtmltopdf:3.24.3-0.12.6-small \
-    /bin/wkhtmltopdf /bin/wkhtmltopdf
-
 # CVE-2026-22016
 RUN apk add --no-cache \
       --repository http://dl-cdn.alpinelinux.org/alpine/edge/main/  \
@@ -144,7 +117,7 @@ RUN mkdir -p /var/log/sei && mkdir -p /var/log/sip
 RUN apk add --no-cache \
     bash;
 
-# Suporte para módulo de assinatura avançada
+# Suporte para módulo de assinatura eletrônica
 RUN apk add --no-cache \
     php85-tokenizer php85-xmlwriter;
 
