@@ -19,5 +19,15 @@ php -r "
     \$conexao->executarSql(\"update sistema set web_service='$HOST_URL/sei/controlador_ws.php?servico=sip' where sigla='SEI'\");
 " || exit 1
 
+mkdir -p \
+    /var/www/html \
+    /opt/sei/temp \
+    /opt/sip/temp; \
+
+chown nobody:nobody \
+    /var/www/logs \
+    /opt/sei/temp \
+    /opt/sip/temp \
+    /var/log/php85; \
 
 exec "$@"

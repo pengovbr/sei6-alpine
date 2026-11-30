@@ -41,7 +41,6 @@ RUN apk add --no-cache \
       apache2-brotli \
       apache2-http2 \
       apache2-proxy \
-      lexbor \
       php85-bcmath \
       php85-bz2 \
       php85-calendar \
