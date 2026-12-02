@@ -101,12 +101,6 @@ RUN apk add --no-cache \
         libc-dev \
         php85-dev
 
-# CVE-2026-22016
-RUN apk add --no-cache \
-      --repository http://dl-cdn.alpinelinux.org/alpine/edge/main/  \
-      --repository http://dl-cdn.alpinelinux.org/alpine/edge/community/  \
-      openjdk8;
-
 COPY assets/sei.ini /etc/php85/conf.d/99_sei.ini
 COPY assets/xdebug.ini /etc/php85/php-fpm.d/99_xdebug.ini
 COPY assets/opcache.ini /etc/php85/conf.d/10_opcache.ini
