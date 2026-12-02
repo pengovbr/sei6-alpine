@@ -15,14 +15,10 @@ RUN apk add --no-cache \
 
 ENV LD_PRELOAD=/usr/lib/preloadable_libiconv.so
 
-# CVE-2006-5201 - nss 
-# CVE-2026-2100 - p11-kit
-# CVE-2026-92392 - curl
+# CVE-CVE-2026-107494 - openssl
 RUN apk add --no-cache \
     --repository http://dl-cdn.alpinelinux.org/alpine/edge/main/ \
-     curl \
-     nss \
-     p11-kit p11-kit-trust;
+     openssl;
 
 RUN apk add --no-cache \
       apache2 \
