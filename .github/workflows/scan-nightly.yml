@@ -3,7 +3,8 @@ name: Nightly scan
 on:
   workflow_dispatch:
   schedule:
-    - cron: '20 2 * * *'
+    - cron: '22 3 * * *'
+      timezone: "America/Sao_Paulo"
 
 jobs:
   docker:
