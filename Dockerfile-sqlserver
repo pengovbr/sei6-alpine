@@ -2,7 +2,7 @@
 # Dockerfile de construcao do container APP com os pacotes basicos 
 ##############################################################################
 ARG TARGETPLATFORM
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL \
     org.opencontainers.image.title="Imagem docker para SEI 6 Alpine em php85"
@@ -14,11 +14,6 @@ RUN apk add --no-cache \
     gnu-libiconv=1.15-r2;
 
 ENV LD_PRELOAD=/usr/lib/preloadable_libiconv.so
-
-# CVE-CVE-2026-107494 - openssl
-RUN apk add --no-cache \
-    --repository http://dl-cdn.alpinelinux.org/alpine/edge/main/ \
-     openssl;
 
 RUN apk add --no-cache \
       apache2 \
@@ -164,6 +159,11 @@ RUN set -eux; \
     \
     # PHP-FPM (apenas para desenvolvimento)
     echo 'clear_env = no' >> /etc/php85/php-fpm.conf
+
+
+RUN apk add --no-cache \
+    musl-locales \
+    musl-locales-lang
 
 # Permite o uso do SQLSERVER mas não funciona corretamente devido ao requisito de iso88591 do SEI
 RUN apk add --no-cache \

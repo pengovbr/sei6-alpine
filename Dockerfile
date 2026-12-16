@@ -2,7 +2,7 @@
 # Dockerfile de construcao do container APP com os pacotes basicos 
 ###################################################################
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL \
     org.opencontainers.image.title="Imagem docker para SEI 6 Alpine em php85"
@@ -14,11 +14,6 @@ RUN apk add --no-cache \
     gnu-libiconv=1.15-r2;
 
 ENV LD_PRELOAD=/usr/lib/preloadable_libiconv.so
-
-# CVE-CVE-2026-107494 - openssl
-RUN apk add --no-cache \
-    --repository http://dl-cdn.alpinelinux.org/alpine/edge/main/ \
-     openssl;
 
 RUN apk add --no-cache \
       apache2 \
