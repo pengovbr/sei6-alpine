@@ -175,6 +175,7 @@ RUN set -eux; \
 #     curl -fsSL https://download.docker.com/linux/alpine/gpg | apk add - ; \
 #     echo "https://download.docker.com/linux/alpine" >> /etc/apk/repositories \
 #     apk update; apk add docker;
+RUN apk add --no-cache openssl curl php85-cli;
 
 EXPOSE 8000
 ENTRYPOINT ["/entrypoint.sh"]

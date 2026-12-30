@@ -198,6 +198,9 @@ RUN apk add --no-cache \
     apk del make curl php85-pear php85-dev gcc musl-dev && \
     rm -rf /tmp/*.zip /var/cache/apk/* /tmp/pear/ ${ORACLE_HOME}/sdk
 
+# Alguns testes funcionais de alguns módulos esperam o curl e openssl
+RUN apk add --no-cache openssl curl php85-cli;
+
 # Em DEV vários módulos esperam que esteja no root
 # USER apache
 EXPOSE 8000

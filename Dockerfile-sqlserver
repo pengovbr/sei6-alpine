@@ -191,6 +191,9 @@ RUN apk add --no-cache \
    && echo 'extension=sqlsrv.so' > /etc/php85/conf.d/98_sqlserver.ini \
    && echo 'extension=pdo_sqlsrv.so' > /etc/php85/conf.d/99_sqlserver.ini
 
+# Alguns testes funcionais de alguns módulos esperam o curl e openssl
+RUN apk add --no-cache openssl curl php85-cli;
+
 # Em DEV vários módulos esperam que esteja no root
 # USER apache
 EXPOSE 8000
